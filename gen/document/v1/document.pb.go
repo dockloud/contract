@@ -7,6 +7,7 @@
 package v1
 
 import (
+	_ "github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2/options"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -1051,7 +1052,7 @@ var File_document_v1_document_proto protoreflect.FileDescriptor
 
 const file_document_v1_document_proto_rawDesc = "" +
 	"\n" +
-	"\x1adocument/v1/document.proto\x12\vdocument.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/api/annotations.proto\">\n" +
+	"\x1adocument/v1/document.proto\x12\vdocument.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/api/annotations.proto\x1a.protoc-gen-openapiv2/options/annotations.proto\">\n" +
 	"\x1dGetDocumentsByAuthorIDRequest\x12\x1d\n" +
 	"\n" +
 	"author_uid\x18\x01 \x01(\tR\tauthorUid\"\x1f\n" +
@@ -1169,7 +1170,8 @@ const file_document_v1_document_proto_rawDesc = "" +
 	"\x0eDeleteDocument\x12\".document.v1.DeleteDocumentRequest\x1a#.document.v1.DeleteDocumentResponse\"&\x82\xd3\xe4\x93\x02 *\x1e/api/v1/document/{document_id}\x12b\n" +
 	"\x11GetUnsafeDocument\x12%.document.v1.GetUnsafeDocumentRequest\x1a&.document.v1.GetUnsafeDocumentResponse\x12k\n" +
 	"\x14UpdateUnsafeDocument\x12(.document.v1.UpdateUnsafeDocumentRequest\x1a).document.v1.UpdateUnsafeDocumentResponse\x12k\n" +
-	"\x14DeleteUnsafeDocument\x12(.document.v1.DeleteUnsafeDocumentRequest\x1a).document.v1.DeleteUnsafeDocumentResponseB.Z,github.com/dockloud/contract/gen/document/v1b\x06proto3"
+	"\x14DeleteUnsafeDocument\x12(.document.v1.DeleteUnsafeDocumentRequest\x1a).document.v1.DeleteUnsafeDocumentResponseBz\x92AI\x12G\n" +
+	"\x14Document Service API\x12(A service that operates users' documents2\x051.0.0Z,github.com/dockloud/contract/gen/document/v1b\x06proto3"
 
 var (
 	file_document_v1_document_proto_rawDescOnce sync.Once

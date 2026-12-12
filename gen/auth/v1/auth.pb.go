@@ -461,8 +461,8 @@ const file_auth_v1_auth_proto_rawDesc = "" +
 	"\n" +
 	"UpdateUser\x12\x1a.auth.v1.UpdateUserRequest\x1a\x1b.auth.v1.UpdateUserResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*2\x11/api/v1/auth/user\x12`\n" +
 	"\n" +
-	"DeleteUser\x12\x1a.auth.v1.DeleteUserRequest\x1a\x1b.auth.v1.DeleteUserResponse\"\x19\x82\xd3\xe4\x93\x02\x13*\x11/api/v1/auth/userBo\x92AB\x12@\n" +
-	"\fDockloud API\x12+API for creating and sharing text documents2\x031.0Z(github.com/dockloud/contract/gen/auth/v1b\x06proto3"
+	"DeleteUser\x12\x1a.auth.v1.DeleteUserRequest\x1a\x1b.auth.v1.DeleteUserResponse\"\x19\x82\xd3\xe4\x93\x02\x13*\x11/api/v1/auth/userB\x82\x01\x92AU\x12S\n" +
+	"\x10Auth Service API\x128A service that provides user authentication for Dockloud2\x051.0.0Z(github.com/dockloud/contract/gen/auth/v1b\x06proto3"
 
 var (
 	file_auth_v1_auth_proto_rawDescOnce sync.Once

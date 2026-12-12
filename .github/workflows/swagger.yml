@@ -1,0 +1,81 @@
+name: Publish Swagger Documentation
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  EASYP_VERSION: v1.0.0-nightly.20261009.1
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Install EasyP nightly
+        run: |
+          curl -fsSL https://easyp.tech/install.sh | \
+            sh -s -- -b "$HOME/.local/share/easyp-nightly/bin" "$EASYP_VERSION"
+
+          echo "$HOME/.local/share/easyp-nightly/bin" >> "$GITHUB_PATH"
+
+      - name: Verify EasyP version
+        run: easyp --version
+
+      - name: Install Protobuf plugins
+        env:
+          GOBIN: ${{ runner.temp }}/bin
+        run: |
+          mkdir -p "$GOBIN"
+          echo "$GOBIN" >> "$GITHUB_PATH"
+
+          go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
+
+          go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.2
+
+          go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@v2.33.0
+
+          go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2@v2.33.0
+
+      - name: Generate protobuf code and Swagger
+        run: |
+          easyp --frozen generate
+
+      - name: Lint protobuf contracts
+        run: |
+          easyp lint --frozen --path proto
+
+      - name: Verify Swagger files
+        run: |
+          COUNT=$(find gen/openapi -name '*.swagger.json' -type f | wc -l)
+
+          if [ "$COUNT" -eq 0 ]; then
+            echo "No Swagger files generated!"
+            exit 1
+          fi
+
+          echo "Found $COUNT Swagger files"
+
+      - name: Package Swagger documentation
+        run: |
+          cd gen/openapi
+          zip -r "$GITHUB_WORKSPACE/swagger.zip" .
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: swagger.zip
+          generate_release_notes: true

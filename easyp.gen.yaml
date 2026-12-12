@@ -19,6 +19,3 @@ plugins:
 
   - name: openapiv2
     out: ./gen/openapi
-    opts:
-      allow_merge: true
-      merge_file_name: api

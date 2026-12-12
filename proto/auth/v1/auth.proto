@@ -9,9 +9,9 @@ package auth.v1;
 option go_package = "github.com/dockloud/contract/gen/auth/v1";
 option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
   info: {
-    title: "Dockloud API";
-    version: "1.0";
-    description: "API for creating and sharing text documents";
+    title: "Auth Service API";
+    version: "1.0.0";
+    description: "A service that provides user authentication for Dockloud";
   };
 };
 
