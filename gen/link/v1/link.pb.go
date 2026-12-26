@@ -835,8 +835,8 @@ const file_link_v1_link_proto_rawDesc = "" +
 	"RevokeLink\x12\x1a.link.v1.RevokeLinkRequest\x1a\x1b.link.v1.RevokeLinkResponse\"\x1c\x82\xd3\xe4\x93\x02\x16*\x14/api/v1/link/{token}\x12\x81\x01\n" +
 	"\x11GetDocumentByLink\x12!.link.v1.GetDocumentByLinkRequest\x1a\".link.v1.GetDocumentByLinkResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/v1/link/document/{token}\x12\x8d\x01\n" +
 	"\x14UpdateDocumentByLink\x12$.link.v1.UpdateDocumentByLinkRequest\x1a%.link.v1.UpdateDocumentByLinkResponse\"(\x82\xd3\xe4\x93\x02\":\x01*2\x1d/api/v1/link/document/{token}\x12\x8a\x01\n" +
-	"\x14DeleteDocumentByLink\x12$.link.v1.DeleteDocumentByLinkRequest\x1a%.link.v1.DeleteDocumentByLinkResponse\"%\x82\xd3\xe4\x93\x02\x1f*\x1d/api/v1/link/document/{token}B\x92\x01\x92Ae\x12c\n" +
-	"\x14Document Service API\x12DA service that creates and revokes access links for users' documents2\x051.0.0Z(github.com/dockloud/contract/gen/link/v1b\x06proto3"
+	"\x14DeleteDocumentByLink\x12$.link.v1.DeleteDocumentByLinkRequest\x1a%.link.v1.DeleteDocumentByLinkResponse\"%\x82\xd3\xe4\x93\x02\x1f*\x1d/api/v1/link/document/{token}B\x8e\x01\x92Aa\x12_\n" +
+	"\x10Link Service API\x12DA service that creates and revokes access links for users' documents2\x051.0.0Z(github.com/dockloud/contract/gen/link/v1b\x06proto3"
 
 var (
 	file_link_v1_link_proto_rawDescOnce sync.Once

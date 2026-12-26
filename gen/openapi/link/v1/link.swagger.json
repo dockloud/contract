@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "Document Service API",
+    "title": "Link Service API",
     "description": "A service that creates and revokes access links for users' documents",
     "version": "1.0.0"
   },
